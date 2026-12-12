@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: aerocare
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: AEROCARE_DB_HOST
+        sync: false
+      - key: AEROCARE_DB_PORT
+        sync: false
+      - key: AEROCARE_DB_NAME
+        sync: false
+      - key: AEROCARE_DB_USER
+        sync: false
+      - key: AEROCARE_DB_PASS
+        sync: false
+      - key: AEROCARE_ALLOW_DEMO_RESET
+        value: "false"
