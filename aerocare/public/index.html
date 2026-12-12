@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AeroCare aircraft maintenance and safety management system">
+  <title>AeroCare · Aircraft Maintenance &amp; Safety</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- ================================================================
+       Login
+       ================================================================ -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-visual">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5c1.8 0 3.2 3.1 3.2 7v3.6l9.3 5.4v3.1l-9.3-2.7v4.8l3.2 2.4v2.7L16 27.6l-6.4 1.2v-2.7l3.2-2.4v-4.8l-9.3 2.7v-3.1l9.3-5.4V9.5c0-3.9 1.4-7 3.2-7Z" fill="currentColor"/></svg>
+        </span>
+        <div>
+          <strong>AeroCare</strong>
+          <span>Aircraft Maintenance &amp; Safety</span>
+        </div>
+      </div>
+
+      <div class="login-copy">
+        <span class="eyebrow">Safety management platform</span>
+        <h1>Every flight starts with<br><em>airworthiness you can prove.</em></h1>
+        <p>A normalized maintenance database with automatic alerts, grounding rules, dual sign-off and a complete audit trail.</p>
+        <ul class="login-points">
+          <li><span>01</span> Condition monitoring &amp; automatic alerts</li>
+          <li><span>02</span> Transactional work order workflow</li>
+          <li><span>03</span> Airworthiness release gate</li>
+          <li><span>04</span> Role based access &amp; audit log</li>
+        </ul>
+      </div>
+
+      <div class="login-radar" aria-hidden="true">
+        <span class="radar-ring r1"></span>
+        <span class="radar-ring r2"></span>
+        <span class="radar-ring r3"></span>
+        <span class="radar-sweep"></span>
+        <span class="radar-dot d1"></span>
+        <span class="radar-dot d2"></span>
+        <span class="radar-dot d3"></span>
+        <span class="radar-plane">✈</span>
+      </div>
+
+      <div class="login-foot">
+        <span>DBMS course project</span>
+        <span>MySQL · PHP · Chart.js</span>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <form id="login-form" class="login-card" autocomplete="on">
+        <div class="login-card-head">
+          <span class="login-logo">AC</span>
+          <div>
+            <h2>Operations sign in</h2>
+            <p>Use a demo account to enter the control room.</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Username</span>
+          <input name="username" id="login-username" type="text" placeholder="admin" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input name="password" id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+        </label>
+
+        <div id="login-error" class="login-error hidden"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">
+          <span>Sign in</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <div class="demo-accounts">
+          <div class="demo-accounts-title"><span>Demo accounts</span><span class="line"></span></div>
+          <div class="account-grid">
+            <button type="button" class="account-chip" data-user="admin" data-pass="admin123"><b>Admin</b><span>admin / admin123</span></button>
+            <button type="button" class="account-chip" data-user="engineer" data-pass="engineer123"><b>Engineer</b><span>engineer / engineer123</span></button>
+            <button type="button" class="account-chip" data-user="tanvir" data-pass="tech123"><b>Technician</b><span>tanvir / tech123</span></button>
+            <button type="button" class="account-chip" data-user="nusrat" data-pass="inspect123"><b>Inspector</b><span>nusrat / inspect123</span></button>
+            <button type="button" class="account-chip" data-user="store" data-pass="store123"><b>Store</b><span>store / store123</span></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Application shell
+       ================================================================ -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5c1.8 0 3.2 3.1 3.2 7v3.6l9.3 5.4v3.1l-9.3-2.7v4.8l3.2 2.4v2.7L16 27.6l-6.4 1.2v-2.7l3.2-2.4v-4.8l-9.3 2.7v-3.1l9.3-5.4V9.5c0-3.9 1.4-7 3.2-7Z" fill="currentColor"/></svg>
+        </span>
+        <div class="brand-text"><strong>AeroCare</strong><span>MRO control room</span></div>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">×</button>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div class="sidebar-foot">
+        <div class="system-state">
+          <span class="pulse"></span>
+          <div><b>Systems nominal</b><span>MySQL · API online</span></div>
+        </div>
+        <div class="version">AeroCare v1.0 · DBMS project</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="mobile-menu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="page-heading">
+            <span class="crumb" id="crumb">Operations / Overview</span>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="clock" id="clock"><span class="live-dot"></span><span id="clock-text">--:--</span></div>
+          <button class="btn btn-ghost btn-sm" id="quick-demo">Run demo</button>
+          <div class="user-menu" id="user-menu">
+            <button class="user-button" id="user-button" aria-haspopup="true">
+              <span class="avatar" id="user-avatar">AC</span>
+              <span class="user-meta"><b id="user-name">—</b><span id="user-role">—</span></span>
+              <span class="chev">▾</span>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <div class="user-dropdown-head"><b id="dropdown-name">—</b><span id="dropdown-username">—</span></div>
+              <button id="logout-button">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <div class="page-loading"><span class="spinner"></span> Loading AeroCare…</div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/fleet.js"></script>
+  <script src="/js/operations.js"></script>
+  <script src="/js/assets.js"></script>
+  <script src="/js/insights.js"></script>
+</body>
+</html>
